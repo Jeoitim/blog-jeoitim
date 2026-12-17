@@ -24,7 +24,6 @@ const Comment = ({ frontMatter, className }) => {
   const COMMENT_WALINE_SERVER_URL = siteConfig('COMMENT_WALINE_SERVER_URL')
   const COMMENT_VALINE_APP_ID = siteConfig('COMMENT_VALINE_APP_ID')
   const COMMENT_GISCUS_REPO = siteConfig('COMMENT_GISCUS_REPO')
-  const COMMENT_CUSDIS_APP_ID = siteConfig('COMMENT_CUSDIS_APP_ID')
   const COMMENT_UTTERRANCES_REPO = siteConfig('COMMENT_UTTERRANCES_REPO')
   const COMMENT_GITALK_CLIENT_ID = siteConfig('COMMENT_GITALK_CLIENT_ID')
   const COMMENT_WEBMENTION_ENABLE = siteConfig('COMMENT_WEBMENTION_ENABLE')
@@ -140,12 +139,6 @@ const Comment = ({ frontMatter, className }) => {
             </div>
           )}
 
-          {isCommentProviderEnabled(COMMENT_CUSDIS_APP_ID) && (
-            <div key='Cusdis'>
-              <CusdisComponent frontMatter={frontMatter} />
-            </div>
-          )}
-
           {isCommentProviderEnabled(COMMENT_UTTERRANCES_REPO) && (
             <div key='Utterance'>
               <UtterancesComponent
@@ -181,13 +174,6 @@ const Comment = ({ frontMatter, className }) => {
 const WalineComponent = dynamic(
   () => {
     return import('@/components/WalineComponent')
-  },
-  { ssr: false }
-)
-
-const CusdisComponent = dynamic(
-  () => {
-    return import('@/components/CusdisComponent')
   },
   { ssr: false }
 )
